@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyên Tố Flo (F) - Phi Kim Hoạt Động Mạnh Nhất</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phông chữ Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Cấu hình Tailwind mở rộng -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#131d1a',
+                            900: '#0d1513',
+                            950: '#060a09',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-lime-400 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Thanh Điều Hướng (Navbar) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-emerald-900/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Ký hiệu nguyên tố -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-lime-300 via-lime-400 to-emerald-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-lime-500/25 group-hover:scale-105 transition-transform">
+                        F
+                    </div>
+                    <div>
+                        <span class="font-bold text-white tracking-tight text-lg">FLUORINE</span>
+                        <span class="hidden sm:inline-block text-xs text-lime-300 font-medium ml-1.5 px-2 py-0.5 rounded-full bg-emerald-950/90 border border-lime-500/30">Z = 9</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#hero" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-lime-300 hover:bg-emerald-950/50 transition-colors">Tổng quan</a>
+                    <a href="#properties" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-lime-300 hover:bg-emerald-950/50 transition-colors">Tính chất & Hợp chất</a>
+                    <a href="#applications" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-lime-300 hover:bg-emerald-950/50 transition-colors">Ứng dụng & An toàn</a>
+                    <a href="#history" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-lime-300 hover:bg-emerald-950/50 transition-colors">Lịch sử phân lập</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-emerald-950 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-emerald-900/60 px-4 pt-2 pb-4 space-y-1">
+            <a href="#hero" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-emerald-950 hover:text-lime-300">Tổng quan</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-emerald-950 hover:text-lime-300">Tính chất & Hợp chất</a>
+            <a href="#applications" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-emerald-950 hover:text-lime-300">Ứng dụng & An toàn</a>
+            <a href="#history" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-emerald-950 hover:text-lime-300">Lịch sử phân lập</a>
+        </div>
+    </header>
+
+    <!-- 1. PHẦN HERO & MÔ HÌNH QUỸ ĐẠO BOHR 2D -->
+    <section id="hero" class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+        <!-- Hiệu ứng hào quang vàng lục nhạt đặc trưng của khí Flo -->
+        <div class="absolute top-16 left-1/4 w-96 h-96 bg-lime-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Cột thông tin tổng quan (7 cột) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-lime-500/30 text-lime-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                        Phi kim hoạt động mạnh nhất • Nhóm VIIA (Halogen) • Chu kỳ 2
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                        Nguyên Tố <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-lime-400 to-emerald-400">Flo (Fluorine)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Được mệnh danh là "mãnh thú của bảng tuần hoàn", Flo là nguyên tố có độ âm điện lớn nhất và tính oxi hóa mạnh nhất trong tất cả các nguyên tố hóa học. Ở điều kiện thường, Flo tồn tại dưới dạng khí độc màu vàng lục nhạt, phản ứng mãnh liệt với hầu hết mọi chất ngay cả trong bóng tối và nhiệt độ thấp.
+                    </p>
+
+                    <!-- Bảng thẻ thông số nguyên tử chuẩn -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-900/60 hover:border-lime-400/50 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Ký hiệu</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-lime-400 mt-1">F</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Fluorum</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-900/60 hover:border-lime-400/50 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Số hiệu (Z)</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">9</div>
+                            <div class="text-xs text-slate-500 mt-0.5">9 Proton, 9 Electron</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-900/60 hover:border-lime-400/50 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Nguyên tử khối</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">18.998</div>
+                            <div class="text-xs text-slate-500 mt-0.5">đơn vị u (g/mol)</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-900/60 hover:border-lime-400/50 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Cấu hình e⁻</div>
+                            <div class="text-base sm:text-lg font-bold text-lime-200 mt-2">1s² 2s² 2p⁵</div>
+                            <div class="text-xs text-slate-500 mt-1">Lớp vỏ: 2, 7</div>
+                        </div>
+                    </div>
+
+                    <!-- Thông số bổ sung nổi bật -->
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400 pt-2 border-t border-emerald-900/50">
+                        <div><strong class="text-lime-300">Độ âm điện Pauling:</strong> 3.98 (Cao nhất bảng tuần hoàn)</div>
+                        <div><strong class="text-slate-200">Số oxi hóa duy nhất:</strong> -1 (trong mọi hợp chất)</div>
+                        <div><strong class="text-slate-200">Đồng vị bền duy nhất:</strong> ¹⁹F (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Cột Mô Hình Quỹ Đạo Bohr 2D Tương Tác (5 cột) -->
+                <div class="lg:col-span-5">
+                    <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/95 border border-emerald-900/70 shadow-2xl shadow-emerald-950/50">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h2 class="text-base font-bold text-white">Mô Hình Nguyên Tử Bohr (2D)</h2>
+                                <p class="text-xs text-slate-400">Hạt nhân (9p, 10n) & 9 Electron trên 2 lớp vỏ</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-950 text-lime-300 text-xs font-mono border border-lime-500/30">2 e⁻ | 7 e⁻</span>
+                        </div>
+
+                        <!-- Vùng chứa Canvas đáp ứng kích thước -->
+                        <div id="bohr-container" class="relative w-full aspect-square max-w-[360px] mx-auto my-2 rounded-2xl bg-slate-950 border border-emerald-900/60 overflow-hidden">
+                            <canvas id="bohrCanvas" class="block w-full h-full"></canvas>
+                        </div>
+
+                        <!-- Bộ điều khiển tương tác mô hình Bohr -->
+                        <div class="mt-4 pt-4 border-t border-emerald-900/60 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button id="toggle-anim-btn" class="px-3.5 py-2 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-semibold text-xs transition-colors cursor-pointer">
+                                    Tạm dừng
+                                </button>
+                                <button id="toggle-labels-btn" class="px-3.5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-lime-200 border border-emerald-800/80 font-medium text-xs transition-colors cursor-pointer">
+                                    Ẩn nhãn lớp
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label for="speed-slider" class="text-xs text-slate-400">Tốc độ:</label>
+                                <input id="speed-slider" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 accent-lime-400 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Chú giải màu sắc hạt -->
+                        <div class="mt-3 flex items-center justify-center gap-5 text-xs text-slate-400">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Proton (9)
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span> Neutron (10)
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-lime-400 shadow-sm shadow-lime-400 inline-block"></span> Electron (9)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TÍNH CHẤT VẬT LÝ, HÓA HỌC & CÁC HỢP CHẤT TIÊU BIỂU -->
+    <section id="properties" class="py-16 md:py-24 bg-slate-900/50 border-y border-emerald-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-lime-400 font-semibold text-sm uppercase tracking-wider">Đặc trưng vật chất & phản ứng</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tính Chất Vật Lý, Hóa Học & Liên Kết Tiêu Biểu</h2>
+                <p class="text-slate-400 mt-3 text-base">
+                    Với 7 electron lớp ngoài cùng và bán kính nguyên tử cực nhỏ, Flo có xu hướng hút thêm 1 electron mạnh mẽ hơn bất kỳ nguyên tố nào khác, tạo nên những liên kết C–F bền vững bậc nhất hóa học hữu cơ.
+                </p>
+            </div>
+
+            <!-- Lưới Tính chất Vật lý & Hóa học -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <!-- Thẻ Tính Chất Vật Lý -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-emerald-900/60 hover:border-lime-400/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-lime-400/10 border border-lime-400/20 flex items-center justify-center text-lime-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Tính Chất Vật Lý</h3>
+                    <ul class="space-y-3.5 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-2 shrink-0"></span>
+                            <span><strong>Trạng thái & Màu sắc:</strong> Ở điều kiện thường (20°C, 1 atm), Flo là chất khí hai nguyên tử (F₂) có màu <span class="text-lime-300 font-semibold">vàng lục nhạt</span>, mùi hắc xốc đặc trưng và cực kỳ độc hại.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-2 shrink-0"></span>
+                            <span><strong>Điểm chuyển pha cực thấp:</strong> Nhiệt độ nóng chảy là <span class="text-lime-300 font-semibold">-219.67 °C</span> (53.48 K) và nhiệt độ sôi là <span class="text-lime-300 font-semibold">-188.11 °C</span> (85.04 K), hóa lỏng thành chất lỏng màu vàng tươi.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-2 shrink-0"></span>
+                            <span><strong>Khối lượng riêng:</strong> Nặng hơn không khí khoảng 1.31 lần (tỷ khối khí d = 1.696 g/L ở 0°C; tỷ trọng dạng lỏng đạt 1.505 g/cm³ tại điểm sôi).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-2 shrink-0"></span>
+                            <span><strong>Tương tác với dung môi:</strong> Không thể hòa tan vật lý trong nước vì Flo lập tức phân hủy nước mãnh liệt ngay khi tiếp xúc.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Thẻ Tính Chất Hóa Học -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-400/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Tính Chất Hóa Học Cực Đoan</h3>
+                    <ul class="space-y-3.5 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                            <span><strong>Tính oxi hóa mạnh nhất:</strong> Luôn thể hiện số oxi hóa <code class="text-lime-300 bg-emerald-950 px-1.5 py-0.5 rounded">-1</code> trong mọi hợp chất. Năng lượng liên kết F–F yếu (158 kJ/mol) khiến phân tử F₂ rất dễ phân ly thành gốc tự do siêu hoạt động.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                            <span><strong>Tác dụng với kim loại & phi kim:</strong> Oxi hóa được cả vàng (Au), bạch kim (Pt) khi đun nóng; phản ứng nổ ngay với H₂ ở <span class="text-lime-300 font-semibold">-252 °C</span> trong bóng tối (<code class="text-lime-300 bg-emerald-950 px-1.5 py-0.5 rounded">H₂ + F₂ → 2HF</code>).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                            <span><strong>Phá vỡ tính trơ của khí hiếm:</strong> Là một trong số rất ít nguyên tố phản ứng trực tiếp với khí hiếm nặng như Xenon, Krypton, Radon (VD: <code class="text-lime-300 bg-emerald-950 px-1.5 py-0.5 rounded">Xe + 2F₂ → XeF₄</code>).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                            <span><strong>Bốc cháy với nước:</strong> Đốt cháy hơi nước giải phóng khí Oxy và Ozone: <code class="text-lime-300 bg-emerald-950 px-1.5 py-0.5 rounded">2F₂ + 2H₂O → 4HF + O₂↑</code>.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bộ Chuyển Đổi Tương Tác Các Hợp Chất & Liên Kết Tiêu Biểu -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-900/70">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Cấu Trúc Phân Tử & Hợp Chất Tiêu Biểu</h3>
+                        <p class="text-sm text-slate-400 mt-1">Chọn từng phân tử để quan sát hình học không gian SVG, đặc điểm liên kết và phương trình phản ứng</p>
+                    </div>
+                    <!-- Nút chuyển đổi 4 hợp chất -->
+                    <div class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-slate-950 border border-emerald-900/70 self-start">
+                        <button id="btn-f2" onclick="selectCompound('f2')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-lime-400 text-slate-950 transition-all cursor-pointer">
+                            Phân tử F₂
+                        </button>
+                        <button id="btn-hf" onclick="selectCompound('hf')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                            Axit HF
+                        </button>
+                        <button id="btn-xef4" onclick="selectCompound('xef4')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                            Khí hiếm XeF₄
+                        </button>
+                        <button id="btn-ptfe" onclick="selectCompound('ptfe')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                            Teflon (PTFE)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Minh họa phân tử SVG -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-950 border border-emerald-900/60 min-h-[240px]">
+                        <div id="compound-svg-container" class="w-full max-w-[270px] flex items-center justify-center">
+                            <!-- SVG được render động qua JS -->
+                        </div>
+                        <span id="compound-badge" class="mt-3 px-3 py-1 rounded-full bg-emerald-950 text-lime-300 text-xs font-mono border border-lime-500/30 text-center">
+                            Liên kết đơn F–F • Độ dài 141.2 pm
+                        </span>
+                    </div>
+
+                    <!-- Chi tiết hợp chất -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <h4 id="compound-title" class="text-xl font-bold text-lime-400">Diflo (F₂) — Phân Tử Đơn Chất Siêu Phản Ứng</h4>
+                        <p id="compound-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Phân tử gồm hai nguyên tử Flo liên kết cộng hóa trị không phân cực. Do lực đẩy tĩnh điện mạnh giữa các cặp electron không liên kết trên hai nguyên tử Flo có bán kính quá nhỏ, liên kết F–F rất yếu và dễ bị bẻ gãy.
+                        </p>
+                        <!-- Hộp phương trình minh họa -->
+                        <div class="p-3.5 rounded-xl bg-emerald-950/50 border border-lime-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-xs uppercase tracking-wider text-lime-300 font-semibold">Phản ứng đặc trưng:</span>
+                            <code id="compound-eq" class="text-sm font-mono text-white font-semibold">2F₂ + 2H₂O → 4HF + O₂↑</code>
+                        </div>
+                        <!-- Lưới 4 thông số -->
+                        <div id="compound-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <!-- Render qua JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ỨNG DỤNG THỰC TIỄN & CẢNH BÁO AN TOÀN -->
+    <section id="applications" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-lime-400 font-semibold text-sm uppercase tracking-wider">Công nghệ & Đời sống</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Ứng Dụng Thực Tiễn & Quy Tắc An Toàn</h2>
+                <p class="text-slate-400 mt-3 text-base">
+                    Dù đơn chất khí F₂ cực kỳ nguy hiểm, nhưng khi kết hợp với các nguyên tố khác, hợp chất của Flo lại tạo nên những vật liệu trơ bền và hữu ích bậc nhất trong đời sống hiện đại.
+                </p>
+            </div>
+
+            <!-- 4 Lĩnh vực ứng dụng -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <!-- Ứng dụng 1: Nha khoa -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-emerald-900/60 hover:-translate-y-1 hover:border-lime-400/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-lime-400/10 border border-lime-400/20 flex items-center justify-center text-lime-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Nha Khoa & Kem Đánh Răng</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Ion florua từ <strong>Natri florua (NaF)</strong> hoặc <strong>Thiếc(II) florua (SnF₂)</strong> chuyển hóa hydroxyapatite trên men răng thành <em>fluorapatite</em> cứng chắc, chống lại sự ăn mòn axit của vi khuẩn gây sâu răng.
+                    </p>
+                </div>
+
+                <!-- Ứng dụng 2: Teflon PTFE -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-emerald-900/60 hover:-translate-y-1 hover:border-lime-400/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Vật Liệu Chống Dính Teflon</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        <strong>Polytetrafluoroethylene (PTFE)</strong> sở hữu các liên kết C–F siêu bền bao bọc mạch cacbon, tạo bề mặt trơn trượt với hệ số ma sát cực thấp, chịu nhiệt tới 260°C và kháng hầu hết hóa chất ăn mòn.
+                    </p>
+                </div>
+
+                <!-- Ứng dụng 3: Hạt nhân UF6 -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-emerald-900/60 hover:-translate-y-1 hover:border-lime-400/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Công Nghiệp Hạt Nhân</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        <strong>Uranium hexaflorua (UF₆)</strong> là hợp chất duy nhất của Uranium dễ bay hơi ở nhiệt độ thấp (thăng hoa ở 56.5°C). Nhờ Flo chỉ có một đồng vị ¹⁹F, kỹ thuật ly tâm khí tách chính xác đồng vị phóng xạ ²³⁵U từ ²³⁸U.
+                    </p>
+                </div>
+
+                <!-- Ứng dụng 4: Dược phẩm & Chất làm lạnh -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-emerald-900/60 hover:-translate-y-1 hover:border-lime-400/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-400/10 border border-teal-400/20 flex items-center justify-center text-teal-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Dược Phẩm & Làm Lạnh Xanh</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Hơn 20% thuốc hiện đại (như thuốc kháng sinh fluoroquinolone, thuốc chống trầm cảm fluoxetine) chứa nguyên tử Flo để tăng độ bền chuyển hóa. Ngoài ra, các hợp chất HFO thay thế CFC giúp bảo vệ tầng Ozone.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Hộp Cảnh Báo An Toàn Hóa Chất -->
+            <div class="p-6 sm:p-7 rounded-3xl bg-amber-950/25 border border-amber-500/40 flex flex-col md:flex-row items-start md:items-center gap-5">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 class="text-lg font-bold text-amber-300 flex items-center gap-2">
+                        Cảnh Báo An Toàn Hóa Chất Nghiêm Ngặt (Khí F₂ & Axit HF)
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Khí Flo (F₂) gây bỏng hóa chất tức thì và phù phổi cấp khi hít phải ở nồng độ rất thấp (ngưỡng giới hạn chỉ 0.1 ppm). Đặc biệt, <strong>Axit flohydric (HF)</strong> tuy là axit yếu nhưng có khả năng thẩm thấu sâu qua da không gây đau ngay lập tức, sau đó giải phóng ion F⁻ liên kết với ion Ca²⁺ và Mg²⁺ trong máu và xương, gây hoại tử mô sâu và ngừng tim đột ngột. Dung dịch HF bắt buộc phải bảo quản trong bình nhựa Teflon hoặc polyethylene, tuyệt đối không dùng chai thủy tinh.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LỊCH SỬ KHÁM PHÁ ĐẦY KỊCH TÍNH -->
+    <section id="history" class="py-16 md:py-24 bg-slate-900/50 border-t border-emerald-900/50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-lime-400 font-semibold text-sm uppercase tracking-wider">Biên niên sử hóa học</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Cuộc Chiến Phân Lập Nguyên Tố Flo</h2>
+                <p class="text-slate-400 mt-3 text-base">
+                    Hơn ba thế kỷ từ khi khoáng vật fluorit được mô tả cho đến khi nhà hóa học Henri Moissan khuất phục thành công nguyên tố khó nắm bắt nhất lịch sử.
+                </p>
+            </div>
+
+            <!-- Dòng thời gian (Timeline) -->
+            <div class="relative border-l-2 border-lime-500/40 ml-4 md:ml-8 space-y-10">
+                
+                <!-- Mốc 1: Georgius Agricola -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-lime-400 ring-4 ring-slate-950"></span>
+                    <div class="p-6 rounded-3xl bg-slate-900 border border-emerald-900/60">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Georgius Agricola & Khoáng Vật Fluorit</h3>
+                            <span class="px-3 py-1 rounded-full bg-emerald-950 text-lime-300 text-xs font-semibold border border-lime-500/30">1529 • Đức</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Nhà khoáng vật học người Đức Georgius Agricola lần đầu tiên mô tả việc sử dụng khoáng vật <strong>fluorit (CaF₂)</strong> làm chất trợ dung giúp hạ thấp nhiệt độ nóng chảy của quặng kim loại trong luyện kim. Tên gọi <em>Fluorine</em> bắt nguồn từ động từ tiếng Latin <em>fluere</em>, có nghĩa là "chảy".
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 2: Các nhà hóa học tử vì đạo của Flo -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-slate-950"></span>
+                    <div class="p-6 rounded-3xl bg-slate-900 border border-emerald-900/60">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Những "Nhà Hóa Học Tử Vì Đạo Của Flo"</h3>
+                            <span class="px-3 py-1 rounded-full bg-amber-950/80 text-amber-300 text-xs font-semibold border border-amber-500/30">1810 – 1869 • Châu Âu</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Sau khi André-Marie Ampère và Humphry Davy đề xuất sự tồn tại của nguyên tố mới trong axit flohydric vào năm 1810, hàng loạt nhà khoa học hàng đầu đã nỗ lực cô lập Flo nhưng đều thất bại vì khí Flo phản ứng ngay với mọi bình chứa. Nhiều người đã hy sinh sức khỏe và tính mạng do ngộ độc khí Flo và HF: <strong>Humphry Davy</strong> bị tổn thương mắt nghiêm trọng, <strong>anh em nhà Knox</strong> (Ireland) suýt mất mạng, còn <strong>Paulin Louyet</strong> (Bỉ) và <strong>Jérôme Nicklès</strong> (Pháp) đã qua đời vì nhiễm độc trong phòng thí nghiệm.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 3: Henri Moissan -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-slate-950"></span>
+                    <div class="p-6 rounded-3xl bg-slate-900 border border-emerald-900/60">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Henri Moissan Phân Lập Thành Công Flo</h3>
+                            <span class="px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 text-xs font-semibold border border-emerald-500/30">26 / 06 / 1886 • Pháp (Nobel 1906)</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Sau 76 năm nỗ lực của giới khoa học, nhà hóa học người Pháp <strong>Henri Moissan</strong> đã tìm ra lời giải thiên tài: hòa tan kali hydroflorua (KHF₂) vào axit flohydric lỏng khan (HF) để tạo dung dịch dẫn điện, sau đó tiến hành điện phân trong bình chữ U làm bằng hợp kim <strong>Bạch kim – Iridi</strong> được làm lạnh sâu tới <strong>-50 °C</strong>. Khí màu vàng lục nhạt thoát ra ở cực dương đã đốt cháy tinh thể silic ngay lập tức. Thành tựu lịch sử này mang về cho ông <strong>Giải Nobel Hóa học năm 1906</strong>.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="bg-slate-950 border-t border-emerald-950 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-bold text-sm">
+                    F
+                </div>
+                <span class="text-sm text-slate-400">Tài liệu khoa học trực quan về Nguyên tố Flo (Z = 9)</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Thiết kế chuẩn hóa học hiện đại • Tương thích đa thiết bị
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT XỬ LÝ MÔ HÌNH BOHR 2D & TƯƠNG TÁC -->
+    <script>
+        // ==========================================
+        // 1. ĐIỀU HƯỚNG MOBILE MENU
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ==========================================
+        // 2. MÔ HÌNH QUỸ ĐẠO NGUYÊN TỬ BOHR 2D (CANVAS)
+        // ==========================================
+        const canvas = document.getElementById('bohrCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('bohr-container');
+
+        let isAnimating = true;
+        let showLabels = true;
+        let speedMultiplier = 1.0;
+        let angleShell1 = 0;
+        let angleShell2 = 0;
+
+        // Dữ liệu vị trí 19 nucleon trong hạt nhân Flo-19 (9 Proton, 10 Neutron)
+        const nucleons = [
+            { dx: 0, dy: 0, type: 'p' },
+            { dx: -6, dy: -4, type: 'n' }, { dx: 6, dy: -4, type: 'p' },
+            { dx: -6, dy: 5, type: 'p' },  { dx: 6, dy: 5, type: 'n' },
+            { dx: 0, dy: -8, type: 'n' },  { dx: 0, dy: 8, type: 'p' },
+            { dx: -9, dy: 0, type: 'n' },  { dx: 9, dy: 0, type: 'p' },
+            { dx: -4, dy: -9, type: 'p' }, { dx: 4, dy: -9, type: 'n' },
+            { dx: -4, dy: 9, type: 'n' },  { dx: 4, dy: 9, type: 'p' },
+            { dx: -10, dy: -5, type: 'p' },{ dx: 10, dy: -5, type: 'n' },
+            { dx: -10, dy: 5, type: 'n' }, { dx: 10, dy: 5, type: 'p' },
+            { dx: -2, dy: 3, type: 'n' },  { dx: 3, dy: -2, type: 'n' }
+        ];
+
+        // Cập nhật kích thước Canvas sắc nét theo thiết bị (Retina/HiDPI)
+        function resizeCanvas() {
+            const rect = container.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // Vẽ một khung hình của nguyên tử Flo
+        function drawBohrModel() {
+            const rect = container.getBoundingClientRect();
+            const width = rect.width;
+            const height = rect.height;
+            const cx = width / 2;
+            const cy = height / 2;
+
+            // Bán kính 2 quỹ đạo tỷ lệ theo khung hình
+            const maxRadius = Math.min(width, height) * 0.42;
+            const r1 = maxRadius * 0.50; // Lớp K (2e)
+            const r2 = maxRadius * 0.96; // Lớp L (7e)
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Hiệu ứng hào quang vàng lục trung tâm
+            const radialGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxRadius * 1.12);
+            radialGlow.addColorStop(0, 'rgba(163, 230, 53, 0.16)');
+            radialGlow.addColorStop(0.55, 'rgba(16, 185, 129, 0.05)');
+            radialGlow.addColorStop(1, 'rgba(6, 10, 9, 0)');
+            ctx.fillStyle = radialGlow;
+            ctx.fillRect(0, 0, width, height);
+
+            // Vẽ 2 vòng quỹ đạo electron
+            [r1, r2].forEach((radius, idx) => {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.strokeStyle = idx === 0 ? 'rgba(163, 230, 53, 0.38)' : 'rgba(52, 211, 153, 0.30)';
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([4, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Hiển thị nhãn lớp vỏ (K, L)
+                if (showLabels) {
+                    ctx.font = '600 10px Inter, sans-serif';
+                    ctx.fillStyle = 'rgba(167, 243, 208, 0.85)';
+                    ctx.textAlign = 'center';
+                    const labelText = idx === 0 ? 'Lớp K (2e⁻)' : 'Lớp L (7e⁻)';
+                    ctx.fillText(labelText, cx, cy - radius - 6);
+                }
+            });
+
+            // Vẽ Hạt nhân (9 Proton & 10 Neutron)
+            const scaleNucleus = Math.max(0.75, width / 340);
+            nucleons.forEach(nuc => {
+                const nx = cx + nuc.dx * scaleNucleus;
+                const ny = cy + nuc.dy * scaleNucleus;
+                const nRadius = 5.0 * scaleNucleus;
+
+                ctx.beginPath();
+                ctx.arc(nx, ny, nRadius, 0, Math.PI * 2);
+                if (nuc.type === 'p') {
+                    ctx.fillStyle = '#f59e0b'; // Proton màu vàng hổ phách
+                } else {
+                    ctx.fillStyle = '#94a3b8'; // Neutron màu xám bạc
+                }
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(6, 10, 9, 0.75)';
+                ctx.stroke();
+            });
+
+            // Hàm vẽ từng Electron phát sáng màu vàng chanh neon
+            function drawElectron(x, y) {
+                const eGlow = ctx.createRadialGradient(x, y, 1, x, y, 11);
+                eGlow.addColorStop(0, 'rgba(163, 230, 53, 0.95)');
+                eGlow.addColorStop(1, 'rgba(163, 230, 53, 0)');
+                ctx.fillStyle = eGlow;
+                ctx.beginPath();
+                ctx.arc(x, y, 11, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+                ctx.fillStyle = '#f7fee7';
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = '#84cc16';
+                ctx.stroke();
+            }
+
+            // Vẽ 2 Electron lớp trong (Lớp K)
+            for (let i = 0; i < 2; i++) {
+                const theta = angleShell1 + (i * Math.PI);
+                const ex = cx + Math.cos(theta) * r1;
+                const ey = cy + Math.sin(theta) * r1;
+                drawElectron(ex, ey);
+            }
+
+            // Vẽ 7 Electron lớp ngoài (Lớp L)
+            for (let i = 0; i < 7; i++) {
+                const theta = angleShell2 + (i * (Math.PI * 2) / 7);
+                const ex = cx + Math.cos(theta) * r2;
+                const ey = cy + Math.sin(theta) * r2;
+                drawElectron(ex, ey);
+            }
+        }
+
+        // Vòng lặp chuyển động mượt mà
+        function animateBohr() {
+            if (isAnimating) {
+                angleShell1 += 0.023 * speedMultiplier;
+                angleShell2 -= 0.014 * speedMultiplier;
+            }
+            drawBohrModel();
+            requestAnimationFrame(animateBohr);
+        }
+
+        // Các nút điều khiển mô hình Bohr
+        const toggleAnimBtn = document.getElementById('toggle-anim-btn');
+        const toggleLabelsBtn = document.getElementById('toggle-labels-btn');
+        const speedSlider = document.getElementById('speed-slider');
+
+        toggleAnimBtn.addEventListener('click', () => {
+            isAnimating = !isAnimating;
+            toggleAnimBtn.textContent = isAnimating ? 'Tạm dừng' : 'Tiếp tục';
+            toggleAnimBtn.classList.toggle('bg-lime-400', isAnimating);
+            toggleAnimBtn.classList.toggle('bg-emerald-400', !isAnimating);
+        });
+
+        toggleLabelsBtn.addEventListener('click', () => {
+            showLabels = !showLabels;
+            toggleLabelsBtn.textContent = showLabels ? 'Ẩn nhãn lớp' : 'Hiện nhãn lớp';
+        });
+
+        speedSlider.addEventListener('input', (e) => {
+            speedMultiplier = parseFloat(e.target.value);
+        });
+
+        // ==========================================
+        // 3. CHUYỂN ĐỔI CÁC HỢP CHẤT & PHÂN TỬ TIÊU BIỂU
+        // ==========================================
+        const compoundData = {
+            f2: {
+                title: 'Diflo (F₂) — Phân Tử Đơn Chất Siêu Phản Ứng',
+                desc: 'Phân tử gồm hai nguyên tử Flo liên kết cộng hóa trị không phân cực. Do lực đẩy tĩnh điện mạnh giữa các cặp electron không liên kết trên hai nguyên tử Flo có bán kính quá nhỏ, liên kết F–F rất yếu và dễ bị bẻ gãy.',
+                badge: 'Cấu trúc thẳng • Độ dài liên kết 141.2 pm',
+                eq: '2F₂ + 2H₂O → 4HF + O₂↑',
+                svg: `
+                    <svg viewBox="0 0 240 120" class="w-full h-auto">
+                        <defs>
+                            <radialGradient id="fGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#d9f99d"/>
+                                <stop offset="55%" stop-color="#65a30d"/>
+                                <stop offset="100%" stop-color="#064e3b"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Liên kết đơn F-F -->
+                        <line x1="75" y1="60" x2="165" y2="60" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Nguyên tử F trái -->
+                        <circle cx="75" cy="60" r="28" fill="url(#fGrad)" stroke="#ecfccb" stroke-width="1.5"/>
+                        <text x="75" y="66" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="18">F</text>
+                        <!-- Nguyên tử F phải -->
+                        <circle cx="165" cy="60" r="28" fill="url(#fGrad)" stroke="#ecfccb" stroke-width="1.5"/>
+                        <text x="165" y="66" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="18">F</text>
+                    </svg>
+                `,
+                specs: [
+                    { label: 'Bản chất liên kết', value: 'Cộng hóa trị không phân cực' },
+                    { label: 'Năng lượng liên kết', value: '158 kJ/mol (Rất dễ đứt gãy)' },
+                    { label: 'Trạng thái thường', value: 'Khí màu vàng lục nhạt, rất độc' },
+                    { label: 'Tính chất nổi bật', value: 'Oxi hóa được hầu hết đơn chất' }
+                ]
+            },
+            hf: {
+                title: 'Hydro Florua (HF) — Axit Ăn Mòn Thủy Tinh',
+                desc: 'Phân tử phân cực cực mạnh tạo mạng lưới liên kết hydro bền vững, khiến HF có nhiệt độ sôi cao bất thường (19.5°C) so với các hydro halogenua khác. Dung dịch axit HF hòa tan được silic đioxit (thành phần chính của thủy tinh).',
+                badge: 'Liên kết cộng hóa trị phân cực • 91.7 pm',
+                eq: 'SiO₂ + 4HF → SiF₄↑ + 2H₂O',
+                svg: `
+                    <svg viewBox="0 0 240 120" class="w-full h-auto">
+                        <defs>
+                            <radialGradient id="hGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="65%" stop-color="#94a3b8"/>
+                                <stop offset="100%" stop-color="#334155"/>
+                            </radialGradient>
+                            <radialGradient id="fGrad2" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#d9f99d"/>
+                                <stop offset="55%" stop-color="#65a30d"/>
+                                <stop offset="100%" stop-color="#064e3b"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Liên kết phân cực -->
+                        <line x1="78" y1="60" x2="158" y2="60" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Nguyên tử H -->
+                        <circle cx="78" cy="60" r="19" fill="url(#hGrad)" stroke="#f8fafc" stroke-width="1.5"/>
+                        <text x="78" y="65" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-weight="bold" font-size="14">H</text>
+                        <text x="78" y="32" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">δ+</text>
+                        <!-- Nguyên tử F -->
+                        <circle cx="158" cy="60" r="29" fill="url(#fGrad2)" stroke="#ecfccb" stroke-width="1.5"/>
+                        <text x="158" y="66" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="18">F</text>
+                        <text x="158" y="23" text-anchor="middle" fill="#a3e635" font-family="Inter, sans-serif" font-size="11">δ-</text>
+                    </svg>
+                `,
+                specs: [
+                    { label: 'Liên kết liên phân tử', value: 'Liên kết Hydro mạnh tạo mạch ziczac' },
+                    { label: 'Lực axit trong nước', value: 'Axit yếu (pKa = 3.17) nhưng cực độc' },
+                    { label: 'Ứng dụng khắc kính', value: 'Ăn mòn thủy tinh, khắc vi mạch bán dẫn' },
+                    { label: 'Dụng cụ chứa đựng', value: 'Bình nhựa Teflon (PTFE) hoặc PE' }
+                ]
+            },
+            xef4: {
+                title: 'Xenon Tetraflorua (XeF₄) — Hợp Chất Khí Hiếm Đầu Tiên',
+                desc: 'Được tổng hợp năm 1962, XeF₄ đã xóa bỏ định kiến kéo dài hàng thập kỷ rằng khí hiếm hoàn toàn trơ về mặt hóa học. Chỉ có Flo với độ âm điện 3.98 mới đủ sức kéo electron khỏi lớp vỏ bão hòa của Xenon.',
+                badge: 'Hình học vuông phẳng (Square Planar) • 90°',
+                eq: 'Xe + 2F₂ → XeF₄ (400°C, 6 atm)',
+                svg: `
+                    <svg viewBox="0 0 240 150" class="w-full h-auto">
+                        <defs>
+                            <radialGradient id="xeGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#67e8f9"/>
+                                <stop offset="60%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#1e3a8a"/>
+                            </radialGradient>
+                            <radialGradient id="fSmallGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#d9f99d"/>
+                                <stop offset="60%" stop-color="#65a30d"/>
+                                <stop offset="100%" stop-color="#064e3b"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- 4 liên kết vuông phẳng -->
+                        <line x1="120" y1="75" x2="68" y2="38" stroke="#a3e635" stroke-width="3.5"/>
+                        <line x1="120" y1="75" x2="172" y2="38" stroke="#a3e635" stroke-width="3.5"/>
+                        <line x1="120" y1="75" x2="68" y2="112" stroke="#a3e635" stroke-width="3.5"/>
+                        <line x1="120" y1="75" x2="172" y2="112" stroke="#a3e635" stroke-width="3.5"/>
+                        <!-- 4 nguyên tử F xung quanh -->
+                        <circle cx="68" cy="38" r="16" fill="url(#fSmallGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="68" y="43" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="12">F</text>
+                        <circle cx="172" cy="38" r="16" fill="url(#fSmallGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="172" y="43" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="12">F</text>
+                        <circle cx="68" cy="112" r="16" fill="url(#fSmallGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="68" y="117" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="12">F</text>
+                        <circle cx="172" cy="112" r="16" fill="url(#fSmallGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="172" y="117" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="12">F</text>
+                        <!-- Nguyên tử trung tâm Xe -->
+                        <circle cx="120" cy="75" r="23" fill="url(#xeGrad)" stroke="#bae6fd" stroke-width="1.5"/>
+                        <text x="120" y="80" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="14">Xe</text>
+                    </svg>
+                `,
+                specs: [
+                    { label: 'Cấu trúc không gian', value: 'Vuông phẳng (lai hóa sp³d²)' },
+                    { label: 'Trạng thái vật chất', value: 'Tinh thể rắn không màu, dễ thăng hoa' },
+                    { label: 'Số oxi hóa của Xe', value: '+4 (nhường 4e⁻ cho 4 nguyên tử F)' },
+                    { label: 'Ý nghĩa khoa học', value: 'Mở ra ngành hóa học khí hiếm' }
+                ]
+            },
+            ptfe: {
+                title: 'Teflon — Polytetrafluoroethylene (–CF₂–CF₂–)ₙ',
+                desc: 'Được phát hiện tình cờ bởi Roy Plunkett năm 1938. Trong mạch polymer PTFE, các nguyên tử Flo dày đặc tạo thành lớp áo giáp điện tích âm bao bọc hoàn toàn mạch cacbon, tạo nên vật liệu trơ hóa học bậc nhất.',
+                badge: 'Liên kết C–F siêu bền • 485 kJ/mol',
+                eq: 'n CF₂=CF₂ → –(CF₂–CF₂)ₙ– (Xúc tác peoxit)',
+                svg: `
+                    <svg viewBox="0 0 260 140" class="w-full h-auto">
+                        <defs>
+                            <radialGradient id="cGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#64748b"/>
+                                <stop offset="70%" stop-color="#1e293b"/>
+                                <stop offset="100%" stop-color="#020617"/>
+                            </radialGradient>
+                            <radialGradient id="fPolyGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#d9f99d"/>
+                                <stop offset="60%" stop-color="#65a30d"/>
+                                <stop offset="100%" stop-color="#064e3b"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Mạch chính C-C -->
+                        <line x1="35" y1="70" x2="225" y2="70" stroke="#94a3b8" stroke-width="4" stroke-dasharray="4 3"/>
+                        <line x1="85" y1="70" x2="175" y2="70" stroke="#cbd5e1" stroke-width="5"/>
+                        <!-- Liên kết C-F trên dưới -->
+                        <line x1="85" y1="70" x2="85" y2="28" stroke="#a3e635" stroke-width="3.5"/>
+                        <line x1="85" y1="70" x2="85" y2="112" stroke="#a3e635" stroke-width="3.5"/>
+                        <line x1="175" y1="70" x2="175" y2="28" stroke="#a3e635" stroke-width="3.5"/>
+                        <line x1="175" y1="70" x2="175" y2="112" stroke="#a3e635" stroke-width="3.5"/>
+                        <!-- 4 nguyên tử F -->
+                        <circle cx="85" cy="26" r="15" fill="url(#fPolyGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="85" y="31" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="11">F</text>
+                        <circle cx="85" cy="114" r="15" fill="url(#fPolyGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="85" y="119" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="11">F</text>
+                        <circle cx="175" cy="26" r="15" fill="url(#fPolyGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="175" y="31" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="11">F</text>
+                        <circle cx="175" cy="114" r="15" fill="url(#fPolyGrad)" stroke="#ecfccb" stroke-width="1.2"/>
+                        <text x="175" y="119" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="11">F</text>
+                        <!-- 2 nguyên tử C -->
+                        <circle cx="85" cy="70" r="18" fill="url(#cGrad)" stroke="#94a3b8" stroke-width="1.5"/>
+                        <text x="85" y="75" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="13">C</text>
+                        <circle cx="175" cy="70" r="18" fill="url(#cGrad)" stroke="#94a3b8" stroke-width="1.5"/>
+                        <text x="175" y="75" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="bold" font-size="13">C</text>
+                        <!-- Dấu ngoặc polymer -->
+                        <text x="48" y="76" fill="#a3e635" font-family="monospace" font-size="28">[</text>
+                        <text x="202" y="76" fill="#a3e635" font-family="monospace" font-size="28">]n</text>
+                    </svg>
+                `,
+                specs: [
+                    { label: 'Độ bền hóa học', value: 'Không bị axit hay bazơ mạnh nào phá hủy' },
+                    { label: 'Hệ số ma sát', value: '0.05 – 0.10 (Thấp nhất trong chất rắn)' },
+                    { label: 'Giới hạn chịu nhiệt', value: 'Hoạt động ổn định từ -200°C đến +260°C' },
+                    { label: 'Ứng dụng đời sống', value: 'Chảo chống dính, gioăng chịu hóa chất, cách điện' }
+                ]
+            }
+        };
+
+        function selectCompound(type) {
+            const data = compoundData[type];
+            const buttons = ['f2', 'hf', 'xef4', 'ptfe'];
+
+            buttons.forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                if (id === type) {
+                    btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-lime-400 text-slate-950 transition-all cursor-pointer';
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+                }
+            });
+
+            document.getElementById('compound-svg-container').innerHTML = data.svg;
+            document.getElementById('compound-badge').textContent = data.badge;
+            document.getElementById('compound-title').textContent = data.title;
+            document.getElementById('compound-desc').textContent = data.desc;
+            document.getElementById('compound-eq').textContent = data.eq;
+
+            const gridEl = document.getElementById('compound-grid');
+            gridEl.innerHTML = data.specs.map(spec => `
+                <div class="p-3.5 rounded-xl bg-slate-950/80 border border-emerald-900/50">
+                    <span class="text-xs text-slate-400 block">${spec.label}</span>
+                    <span class="text-sm font-semibold text-white">${spec.value}</span>
+                </div>
+            `).join('');
+        }
+
+        // Khởi tạo khi trang tải xong
+        window.onload = function() {
+            resizeCanvas();
+            animateBohr();
+            selectCompound('f2');
+        };
+    </script>
+</body>
+</html>
